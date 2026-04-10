@@ -78,21 +78,32 @@ def main():
     while True:
         char = getch()
         
+        # INVERTED DRIVE LOGIC (Right Motor needs to be inverted)
+        
         if char == '1':
             print("Action: FORWARD\r")
-            set_motors(left_pwm_dir, right_pwm_dir, FWD_NS, FWD_NS)
+            # Left goes normal FWD. Right needs REV to physically spin forward.
+            set_motors(left_pwm_dir, right_pwm_dir, FWD_NS, REV_NS)
+            
         elif char == '2':
             print("Action: REVERSE\r")
-            set_motors(left_pwm_dir, right_pwm_dir, REV_NS, REV_NS)
-        elif char == '3':
-            print("Action: LEFT\r")
+            # Left goes normal REV. Right needs FWD to physically spin backward.
             set_motors(left_pwm_dir, right_pwm_dir, REV_NS, FWD_NS)
+            
+        elif char == '3':
+            print("Action: LEFT (Spin in place)\r")
+            # Left goes backward (REV). Right goes forward (REV).
+            set_motors(left_pwm_dir, right_pwm_dir, REV_NS, REV_NS)
+            
         elif char == '4':
-            print("Action: RIGHT\r")
-            set_motors(left_pwm_dir, right_pwm_dir, FWD_NS, REV_NS)
+            print("Action: RIGHT (Spin in place)\r")
+            # Left goes forward (FWD). Right goes backward (FWD).
+            set_motors(left_pwm_dir, right_pwm_dir, FWD_NS, FWD_NS)
+            
         elif char == ' ':
             print("Action: STOP\r")
             set_motors(left_pwm_dir, right_pwm_dir, NEUTRAL_NS, NEUTRAL_NS)
+            
         elif char.lower() == 'q':
             print("Shutting down and disarming motors...\r")
             set_motors(left_pwm_dir, right_pwm_dir, NEUTRAL_NS, NEUTRAL_NS)
